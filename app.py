@@ -875,17 +875,44 @@ st.write(
     "business automation and more."
 )
 
+# ==========================================
+# SH CREATIVE STUDIO AI CHAT
+# ==========================================
+
+import streamlit.components.v1 as components
+
 N8N_CHAT_URL = "https://hseena.app.n8n.cloud/webhook/0d66c7a8-eb4b-4719-a97a-f421db7d47bc/chat"
 
-st.link_button(
-    "✨ CHAT WITH OUR AI ASSISTANT",
-    N8N_CHAT_URL,
-    use_container_width=True
-)
+st.markdown('<div class="gold-rule"></div>', unsafe_allow_html=True)
 
-st.caption("Powered by SH Creative Studio AI")
+st.markdown("""
+<div class="cta">
+    <div class="eyebrow">YOUR DIGITAL ASSISTANT</div>
+    <h2 class="section-heading">Meet Our AI Assistant</h2>
+    <p>Welcome to SH Creative Studio! How can we help you today?</p>
+</div>
+""", unsafe_allow_html=True)
+
+components.html("""
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<div id="n8n-chat" style="height:600px; width:100%;"></div>
+<script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+    createChat({
+        webhookUrl: 'https://hseena.app.n8n.cloud/webhook/0d66c7a8-eb4b-4719-a97a-f421db7d47bc/chat',
+        target: '#n8n-chat',
+        mode: 'fullscreen',
+        showWelcomeScreen: false,
+        initialMessages: [
+            'Welcome to SH Creative Studio! How can I help you today?'
+        ]
+    });
+</script>
+""", height=650, scrolling=False)
 
 st.markdown(
     '<div class="gold-rule"></div>',
     unsafe_allow_html=True
 )
+
