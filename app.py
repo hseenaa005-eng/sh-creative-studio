@@ -854,18 +854,6 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.markdown("""
-<div class="cta">
-    <div class="eyebrow">YOUR DIGITAL ASSISTANT</div>
-    <h2 class="section-heading">
-        Meet Our AI Assistant
-    </h2>
-    <p>
-        Welcome to SH Creative Studio!
-        How can we help you today?
-    </p>
-</div>
-""", unsafe_allow_html=True)
 
 st.markdown("### 🤖 Chat With SH Creative Studio")
 
